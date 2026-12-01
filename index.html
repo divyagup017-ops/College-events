@@ -1,345 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusPulse | College Event Management System</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Event Management System</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+  body{background:#f8fafc;color:#1e293b;line-height:1.5}
+  header{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:10}
+  .nav-wrap{max-width:1100px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .logo{width:38px;height:38px;background:#3730a3;color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-btn{border:none;background:transparent;padding:8px 12px;border-radius:6px;font-size:14px;font-weight:600;color:#475569;cursor:pointer}
+  .nav-btn.active{background:#eef2ff;color:#3730a3}
+  main{max-width:1100px;margin:24px auto;padding:0 16px;min-height:75vh}
+  .view{display:none}.view.active{display:block}
+  .hero{background:linear-gradient(135deg,#312e81,#1d4ed8);color:#fff;padding:32px 24px;border-radius:14px;margin-bottom:24px}
+  .hero h1{font-size:26px;margin-bottom:10px}
+  .hero p{color:#e0e7ff;margin-bottom:18px;max-width:600px}
+  .btn{border:none;padding:10px 18px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;display:inline-block}
+  .btn-white{background:#fff;color:#312e81}
+  .btn-primary{background:#3730a3;color:#fff}
+  .btn-dark{background:#0f172a;color:#fff;width:100%}
+  .btn-warn{background:#fef3c7;color:#92400e;padding:6px 10px;font-size:12px}
+  .btn-del{background:#ffe4e6;color:#9f1239;padding:6px 10px;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;height:160px;object-fit:cover;background:#cbd5e1}
+  .card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+  .card-body h3{font-size:17px;margin:6px 0}
+  .card-body p{font-size:13px;color:#475569;margin-bottom:12px;flex:1}
+  .meta{font-size:12px;color:#3730a3;font-weight:600;display:flex;justify-content:space-between}
+  .box{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:20px}
+  input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:6px 0 14px;font-size:14px}
+  label{font-size:13px;font-weight:600;color:#334155}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left}
+  th{background:#f1f5f9;font-size:12px;text-transform:uppercase;color:#475569}
+  .table-wrap{overflow-x:auto}
+  .alert{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:12px;border-radius:8px;margin-bottom:16px;display:none}
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal.open{display:flex}
+  .modal-card{background:#fff;border-radius:12px;padding:20px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto}
+  footer{text-align:center;padding:20px;font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;background:#fff;margin-top:40px}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body>
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <!-- College Logo & Name -->
-        <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
-          <div class="w-10 h-10 bg-indigo-700 text-white rounded-lg flex items-center justify-center font-bold text-lg shadow-sm">
-            SV
-          </div>
-          <div>
-            <span class="font-bold text-slate-900 text-base sm:text-lg block leading-tight">St. Xavier's Institute of Technology</span>
-            <span class="text-xs text-slate-500 block">College Event Management System</span>
-          </div>
-        </div>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex space-x-1">
-          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-indigo-700 bg-indigo-50">Home</button>
-          <button onclick="navigateTo('events')" data-nav="events" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-slate-50">Events</button>
-          <button onclick="navigateTo('register')" data-nav="register" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-slate-50">Register</button>
-          <button onclick="navigateTo('admin')" data-nav="admin" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-slate-50">Admin Dashboard</button>
-          <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-indigo-700 hover:bg-slate-50">About</button>
-        </nav>
-
-        <!-- Mobile Menu Button -->
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100 focus:outline-none">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1">
-      <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="nav-btn block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-indigo-700 bg-indigo-50">Home</button>
-      <button onclick="navigateTo('events'); toggleMobileMenu()" data-nav="events" class="nav-btn block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-600">Events</button>
-      <button onclick="navigateTo('register'); toggleMobileMenu()" data-nav="register" class="nav-btn block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-600">Register</button>
-      <button onclick="navigateTo('admin'); toggleMobileMenu()" data-nav="admin" class="nav-btn block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-600">Admin Dashboard</button>
-      <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="nav-btn block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-600">About</button>
-    </div>
-  </header>
-
-  <!-- Main Content Container -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-    <!-- ==================== 1. HOME PAGE ==================== -->
-    <section id="view-home" class="view-section active space-y-10">
-      <!-- Hero Banner -->
-      <div class="bg-gradient-to-r from-indigo-800 to-blue-700 rounded-2xl p-8 sm:p-12 text-white shadow-md">
-        <div class="max-w-2xl space-y-4">
-          <span class="inline-block bg-indigo-900/60 text-indigo-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
-            Academic Year 2026–27
-          </span>
-          <h1 class="text-3xl sm:text-4xl font-bold leading-tight">
-            Welcome to St. Xavier's Campus Event Portal
-          </h1>
-          <p class="text-indigo-100 text-base sm:text-lg leading-relaxed">
-            Discover, manage, and participate in technical symposiums, cultural fests, hackathons, and sports tournaments happening across our campus—all in one unified system.
-          </p>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <button onclick="navigateTo('events')" class="bg-white text-indigo-800 hover:bg-indigo-50 font-semibold px-6 py-3 rounded-lg shadow-sm transition">
-              View Events
-            </button>
-            <button onclick="navigateTo('register')" class="bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400 font-semibold px-6 py-3 rounded-lg transition">
-              Register Now
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Stats Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-          <div>
-            <p class="text-sm text-slate-500 font-medium">Total Campus Events</p>
-            <p id="home-total-events" class="text-2xl font-bold text-slate-900 mt-1">6</p>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">📅</div>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-          <div>
-            <p class="text-sm text-slate-500 font-medium">Student Registrations</p>
-            <p id="home-total-regs" class="text-2xl font-bold text-slate-900 mt-1">0</p>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">🎓</div>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-          <div>
-            <p class="text-sm text-slate-500 font-medium">Active Committees</p>
-            <p class="text-2xl font-bold text-slate-900 mt-1">5 Clubs</p>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-bold">🏛️</div>
-        </div>
-      </div>
-
-      <!-- Featured Upcoming Events -->
+<header>
+  <div class="nav-wrap">
+    <div class="brand" onclick="showView('home')">
+      <div class="logo">SX</div>
       <div>
-        <div class="flex justify-between items-center mb-5">
-          <div>
-            <h2 class="text-2xl font-bold text-slate-900">Upcoming Events</h2>
-            <p class="text-sm text-slate-500">Highlights from this semester's campus calendar</p>
-          </div>
-          <button onclick="navigateTo('events')" class="text-sm font-semibold text-indigo-700 hover:text-indigo-900">
-            View All Events →
-          </button>
-        </div>
-        <div id="home-events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <strong style="display:block;font-size:15px">St. Xavier's Institute</strong>
+        <small style="color:#64748b">Event Management System</small>
       </div>
-    </section>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-v="home" onclick="showView('home')">Home</button>
+      <button class="nav-btn" data-v="events" onclick="showView('events')">Events</button>
+      <button class="nav-btn" data-v="register" onclick="showView('register')">Register</button>
+      <button class="nav-btn" data-v="admin" onclick="showView('admin')">Admin</button>
+      <button class="nav-btn" data-v="about" onclick="showView('about')">About</button>
+    </nav>
+  </div>
+</header>
 
-    <!-- ==================== 2. EVENTS PAGE ==================== -->
-    <section id="view-events" class="view-section space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<main>
+  <!-- HOME -->
+  <section id="v-home" class="view active">
+    <div class="hero">
+      <h1>Welcome to Campus Event Portal</h1>
+      <p>Explore upcoming technical symposiums, cultural fests, hackathons, and sports tournaments across our college campus.</p>
+      <button class="btn btn-white" onclick="showView('events')">View Events</button>
+      <button class="btn btn-primary" style="border:1px solid #818cf8;margin-left:8px" onclick="showView('register')">Register Now</button>
+    </div>
+    <div class="stats">
+      <div class="box"><strong>Total Events</strong><h2 id="st-ev" style="margin-top:4px">0</h2></div>
+      <div class="box"><strong>Total Registrations</strong><h2 id="st-reg" style="margin-top:4px">0</h2></div>
+      <div class="box"><strong>Active Clubs</strong><h2 style="margin-top:4px">5 Committees</h2></div>
+    </div>
+    <h2 style="margin-bottom:14px">Upcoming Events</h2>
+    <div id="home-grid" class="grid"></div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="v-events" class="view">
+    <div class="box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><h2>All College Events</h2><small style="color:#64748b">Search and explore campus activities</small></div>
+      <input type="text" id="search-box" oninput="renderEvents()" placeholder="Search events or venue..." style="max-width:280px;margin:0">
+    </div>
+    <div id="events-grid" class="grid"></div>
+  </section>
+
+  <!-- DETAILS -->
+  <section id="v-details" class="view">
+    <button class="btn" style="margin-bottom:12px;background:#e2e8f0" onclick="showView('events')">← Back to Events</button>
+    <div id="details-box" class="card"></div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="v-register" class="view">
+    <div class="box" style="max-width:560px;margin:auto">
+      <h2 style="margin-bottom:4px">Student Event Registration</h2>
+      <p style="font-size:13px;color:#64748b;margin-bottom:16px">Fill in your details below to book your spot.</p>
+      <div id="reg-alert" class="alert"></div>
+      <form id="reg-form" onsubmit="submitReg(event)">
+        <label>Student Name *</label>
+        <input type="text" id="r-name" required placeholder="e.g., Divya Gupta">
+        <label>Roll Number *</label>
+        <input type="text" id="r-roll" required placeholder="e.g., 20241010130018">
+        <label>Email *</label>
+        <input type="email" id="r-email" required placeholder="e.g., divya@college.edu.in">
+        <label>Phone Number *</label>
+        <input type="tel" id="r-phone" required placeholder="e.g., 9876543210">
+        <label>Select Event *</label>
+        <select id="r-event" required></select>
+        <button type="submit" class="btn btn-primary" style="width:100%">Submit Registration</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="v-admin" class="view">
+    <div class="stats">
+      <div class="box"><strong>Total Events</strong><h2 id="ad-tot">0</h2></div>
+      <div class="box"><strong>Upcoming Events</strong><h2 id="ad-up" style="color:#3730a3">0</h2></div>
+      <div class="box"><strong>Registrations</strong><h2 id="ad-reg" style="color:#047857">0</h2></div>
+    </div>
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <h3>Manage Events</h3>
         <div>
-          <h1 class="text-2xl font-bold text-slate-900">All College Events</h1>
-          <p class="text-sm text-slate-500">Browse upcoming fests, workshops, and competitions</p>
-        </div>
-        <!-- Search Bar -->
-        <div class="w-full sm:w-80">
-          <label for="event-search" class="sr-only">Search events</label>
-          <div class="relative">
-            <input
-              type="text"
-              id="event-search"
-              oninput="renderEventsPage()"
-              placeholder="Search by event name or venue..."
-              class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-            />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
-            </svg>
-          </div>
+          <button class="btn btn-primary" onclick="openModal()">+ Add Event</button>
+          <button class="btn" style="background:#f1f5f9;margin-left:6px" onclick="resetData()">Reset Data</button>
         </div>
       </div>
-
-      <!-- Events Cards Grid -->
-      <div id="all-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated dynamically via JS -->
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Event</th><th>Date & Time</th><th>Venue</th><th>Regs</th><th>Actions</th></tr></thead>
+          <tbody id="ad-tbody"></tbody>
+        </table>
       </div>
-    </section>
-
-    <!-- ==================== 3. EVENT DETAILS PAGE ==================== -->
-    <section id="view-details" class="view-section">
-      <button onclick="navigateTo('events')" class="mb-4 inline-flex items-center text-sm font-medium text-slate-600 hover:text-indigo-700">
-        ← Back to All Events
-      </button>
-
-      <div id="event-details-container" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <!-- Populated dynamically via JS -->
+    </div>
+    <div class="box">
+      <h3 style="margin-bottom:12px">Registered Students</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Roll No</th><th>Event</th><th>Contact</th></tr></thead>
+          <tbody id="reg-tbody"></tbody>
+        </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ==================== 4. REGISTRATION PAGE ==================== -->
-    <section id="view-register" class="view-section max-w-2xl mx-auto">
-      <div class="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm">
-        <div class="mb-6">
-          <h1 class="text-2xl font-bold text-slate-900">Student Event Registration</h1>
-          <p class="text-sm text-slate-500 mt-1">Fill in your academic details below to register for an event.</p>
-        </div>
+  <!-- ABOUT -->
+  <section id="v-about" class="view">
+    <div class="box" style="max-width:760px;margin:auto">
+      <h2 style="margin-bottom:10px">About College Event Management System</h2>
+      <p style="color:#475569;margin-bottom:16px">A centralized academic web portal built to simplify event discovery, student registration, and coordinator management at St. Xavier's Institute.</p>
+      <h4 style="margin-bottom:6px">Project Purpose</h4>
+      <ul style="margin-left:20px;color:#475569;margin-bottom:16px">
+        <li>Digitize campus event announcements and student sign-ups.</li>
+        <li>Provide coordinators with simple CRUD tools to manage events.</li>
+        <li>Demonstrate responsive UI and LocalStorage persistence.</li>
+      </ul>
+      <h4 style="margin-bottom:6px">Contact Information</h4>
+      <p style="font-size:14px;color:#475569">Student Activity Center, Block B • Email: events@stxaviers.edu.in • Phone: +91 98765 01234</p>
+    </div>
+  </section>
+</main>
 
-        <!-- Success Banner -->
-        <div id="reg-success-msg" class="hidden mb-6 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">
-          <p class="font-semibold">Registration Successful!</p>
-          <p id="reg-success-detail" class="text-sm mt-1">Your seat has been confirmed.</p>
-        </div>
-
-        <form id="registration-form" onsubmit="handleRegistration(event)" class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Student Full Name *</label>
-            <input type="text" id="reg-name" required placeholder="e.g., Divya Gupta" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">University Roll Number *</label>
-              <input type="text" id="reg-roll" required placeholder="e.g., 20241010130018" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number *</label>
-              <input type="tel" id="reg-phone" required placeholder="e.g., 9876543210" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">College Email Address *</label>
-            <input type="email" id="reg-email" required placeholder="e.g., divya.gupta@college.edu.in" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Select Event *</label>
-            <select id="reg-event-select" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <!-- Populated dynamically via JS -->
-            </select>
-          </div>
-
-          <div class="pt-3 flex items-center gap-3">
-            <button type="submit" class="bg-indigo-700 hover:bg-indigo-800 text-white font-semibold px-6 py-2.5 rounded-lg text-sm shadow-sm transition">
-              Submit Registration
-            </button>
-            <button type="reset" onclick="document.getElementById('reg-success-msg').classList.add('hidden')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-4 py-2.5 rounded-lg text-sm transition">
-              Clear Form
-            </button>
-          </div>
-        </form>
+<!-- MODAL -->
+<div id="ev-modal" class="modal">
+  <div class="modal-card">
+    <h3 id="m-title" style="margin-bottom:12px">Add Event</h3>
+    <form onsubmit="saveEvent(event)">
+      <input type="hidden" id="m-id">
+      <label>Event Name *</label><input type="text" id="m-name" required>
+      <label>Date *</label><input type="date" id="m-date" required>
+      <label>Time *</label><input type="text" id="m-time" required placeholder="10:00 AM - 4:00 PM">
+      <label>Venue *</label><input type="text" id="m-venue" required>
+      <label>Organizer *</label><input type="text" id="m-org" required>
+      <label>Description *</label><textarea id="m-desc" rows="3" required></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="btn" style="background:#e2e8f0" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Event</button>
       </div>
-    </section>
+    </form>
+  </div>
+</div>
 
-    <!-- ==================== 5. ADMIN DASHBOARD PAGE ==================== -->
-    <section id="view-admin" class="view-section">
-      <div class="flex flex-col lg:flex-row gap-6">
-        <!-- Simple Admin Sidebar -->
-        <aside class="w-full lg:w-64 bg-white rounded-xl border border-slate-200 shadow-sm p-4 h-fit">
-          <div class="px-3 py-2 border-b border-slate-100 mb-3">
-            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Admin Panel</p>
-            <p class="text-sm font-bold text-slate-800 mt-0.5">Event Coordinator</p>
-          </div>
-          <nav class="space-y-1">
-            <button onclick="switchAdminTab('manage-events')" id="tab-btn-events" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium bg-indigo-50 text-indigo-700">
-              Manage Events
-            </button>
-            <button onclick="switchAdminTab('view-registrations')" id="tab-btn-regs" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">
-              Student Registrations
-            </button>
-            <button onclick="resetDemoData()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50 mt-4">
-              Reset Sample Data
-            </button>
-          </nav>
-        </aside>
+<footer>© 2026 St. Xavier's Institute — College Event Management System</footer>
 
-        <!-- Admin Main Workspace -->
-        <div class="flex-1 space-y-6">
-          <!-- Dashboard Statistics -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-              <p class="text-sm text-slate-500 font-medium">Total Events</p>
-              <p id="admin-stat-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
-            </div>
-            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-              <p class="text-sm text-slate-500 font-medium">Upcoming Events</p>
-              <p id="admin-stat-upcoming" class="text-2xl font-bold text-indigo-700 mt-1">0</p>
-            </div>
-            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-              <p class="text-sm text-slate-500 font-medium">Total Registrations</p>
-              <p id="admin-stat-regs" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
-            </div>
-          </div>
+<script>
+const sampleEvents = [
+  {id:1,title:"Annual Fest — Symphony 2026",date:"2026-12-15",time:"10:00 AM - 8:00 PM",venue:"Main Ground",org:"Cultural Council",img:"https://placehold.co/600x320/312e81/fff?text=Annual+Fest",desc:"Flagship annual festival with live music, stalls, and inter-college competitions."},
+  {id:2,title:"Technical Symposium — TechVista",date:"2026-12-18",time:"9:30 AM - 4:30 PM",venue:"Main Auditorium",org:"CS Department",img:"https://placehold.co/600x320/1d4ed8/fff?text=Technical+Symposium",desc:"Keynote talks, paper presentations, and project exhibitions."},
+  {id:3,title:"Annual Sports Day",date:"2026-12-22",time:"8:00 AM - 5:00 PM",venue:"Sports Complex",org:"Sports Committee",img:"https://placehold.co/600x320/047857/fff?text=Sports+Day",desc:"Track and field events, cricket, football, and badminton finals."},
+  {id:4,title:"Cultural Night",date:"2027-01-08",time:"5:30 PM - 9:30 PM",venue:"Open Amphitheatre",org:"Fine Arts Club",img:"https://placehold.co/600x320/7e22ce/fff?text=Cultural+Night",desc:"An evening of classical dance, drama skits, and acoustic music."},
+  {id:5,title:"Coding Competition — CodeSprint",date:"2027-01-14",time:"11:00 AM - 3:00 PM",venue:"Computing Lab 1",org:"ACM Chapter",img:"https://placehold.co/600x320/0f172a/fff?text=Coding+Competition",desc:"4-hour competitive programming contest on algorithms and data structures."},
+  {id:6,title:"Fresher's Party — Aarambh",date:"2027-01-20",time:"2:00 PM - 7:00 PM",venue:"Convention Hall",org:"Student Committee",img:"https://placehold.co/600x320/b45309/fff?text=Freshers+Party",desc:"Welcome celebration for first-year students with games and talent showcase."}
+];
+const sampleRegs = [{id:101,name:"Aarav Sharma",roll:"20241010130005",email:"aarav@college.edu.in",phone:"9811223344",eventId:2}];
 
-          <!-- Tab 1: Manage Events Table -->
-          <div id="admin-tab-events" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-bold text-slate-900">Events Directory</h2>
-                <p class="text-xs text-slate-500">Add, update, or remove campus events</p>
-              </div>
-              <button onclick="openEventModal()" class="bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition">
-                + Add Event
-              </button>
-            </div>
+let events = JSON.parse(localStorage.getItem("cems_ev")) || [...sampleEvents];
+let regs = JSON.parse(localStorage.getItem("cems_rg")) || [...sampleRegs];
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
-                    <th class="py-3 px-4">Event Name</th>
-                    <th class="py-3 px-4">Date & Time</th>
-                    <th class="py-3 px-4">Venue</th>
-                    <th class="py-3 px-4 text-center">Registrations</th>
-                    <th class="py-3 px-4 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-events-tbody" class="divide-y divide-slate-200 text-sm">
-                  <!-- Populated dynamically via JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
+function saveStore(){
+  localStorage.setItem("cems_ev",JSON.stringify(events));
+  localStorage.setItem("cems_rg",JSON.stringify(regs));
+}
 
-          <!-- Tab 2: Student Registrations Table -->
-          <div id="admin-tab-regs" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="p-5 border-b border-slate-200">
-              <h2 class="text-lg font-bold text-slate-900">Registered Students</h2>
-              <p class="text-xs text-slate-500">Live list of students registered across all events</p>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
-                    <th class="py-3 px-4">Student Name</th>
-                    <th class="py-3 px-4">Roll No.</th>
-                    <th class="py-3 px-4">Event</th>
-                    <th class="py-3 px-4">Contact</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-regs-tbody" class="divide-y divide-slate-200 text-sm">
-                  <!-- Populated dynamically via JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+function showView(v){
+  document.querySelectorAll(".view").forEach(el=>el.classList.remove("active"));
+  document.getElementById("v-"+v).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===v));
+  if(v==="home") renderHome();
+  if(v==="events") renderEvents();
+  if(v==="register") fillSelect();
+  if(v==="admin") renderAdmin();
+  window.scrollTo(0,0);
+}
 
-    <!-- ==================== 6. ABOUT PAGE ==================== -->
-    <section id="view-about" class="view-section max-w-4xl mx-auto space-y-6">
-      <div class="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm space-y-4">
-        <h1 class="text-2xl font-bold text-slate-900">About College Event Management System</h1>
-        <p class="text-slate-600 leading-relaxed">
-          The <strong>College Event Management System</strong> is a centralized web portal built to streamline the announcement, discovery, and student registration process for campus activities at <strong>St. Xavier's Institute of Technology</strong>.
-        </p>
+function countRegs(id){ return regs.filter(r=>r.eventId===Number(id)).length; }
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-          <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
-            <h2 class="font-bold text-slate-900 mb-2">Purpose of the Project</h2>
-            <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
-              <li>Replace manual paper-based event registration sheets.</li>
-              <li>Give students one reliable dashboard for upcoming fests and workshops.</li>
-              <li>Enable student coordinators to add, edit, and track event participation easily.</li>
-              <li>Demonstrate core CRUD operations and client-side state persistence using LocalStorage.</li>
-            </ul>
-          </div>
+function cardHTML(e){
+  return `<div class="card">
+    <img src="${e.img}" alt="${e.title}">
+    <div class="card-body">
+      <div class="meta"><span>📅 ${e.date}</span><span>${countRegs(e.id)} Registered</span></div>
+      <h3>${e.title}</h3>
+      <small style="color:#64748b;margin-bottom:8px">🕒 ${e.time} | 📍 ${e.venue}</small>
+      <p>${e.desc}</p>
+      <button class="btn btn-dark" onclick="openDetails(${e.id})">View Details</button>
+    </div>
+  </div>`;
+}
 
-          <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
-            <h2 class="font-bold text-slate-900 mb-2">Contact & Student Helpdesk</h2>
-            <div class="text-sm text-slate-600 space-y-2">
-              <p><s
+function renderHome(){
+  document.getElementById("st-ev").textContent = events.length;
+  document.getElementById("st-reg").textContent = regs.length;
+  document.getElementById("home-grid").innerHTML = events.slice(0,3).map(cardHTML).join("");
+}
+
+function renderEvents(){
+  const q = document.getElementById("search-box").value.toLowerCase();
+  const list = events.filter(e=>e.title.toLowerCase().includes(q)||e.venue.toLowerCase().includes(q));
+  document.getElementById("events-grid").innerHTML = list.length ? list.map(cardHTML).join("") : "<p>No events found.</p>";
+}
+
+function openDetails(id){
+  const e = events.find(x=>x.id===Number(id));
+  if(!e) return;
+  document.getElementById("details-box").innerHTML = `
+    <img src="${e.img}" style="height:240px">
+    <div class="card-body">
+      <span style="color:#3730a3;font-size:12px;font-weight:700">ORGANIZER: ${e.org}</span>
+      <h2 style="margin:6px 0">${e.title}</h2>
+      <p style="margin-bottom:8px"><strong>Date & Time:</strong> ${e.date} (${e.time}) &nbsp;|&nbsp; <strong>Venue:</strong> ${e.venue}</p>
+      <p style="margin-bottom:16px">${e.desc}</p>
+      <button class="btn btn-primary" onclick="goReg(${e.id})">Register for this Event</button>
+    </div>`;
+  showView("details");
+}
+
+function fillSelect(selId){
+  document.getElementById("r-event").innerHTML = events.map(e=>`<option value="${e.id}" ${Number(selId)===e.id?"selected":""}>${e.title} (${e.date})</option>`).join("");
+}
+
+function goReg(id){
+  showView("register");
+  fillSelect(id);
+  document.getElementById("reg-alert").style.display="none";
+}
+
+function submitReg(ev){
+  ev.preventDefault();
+  const name = document.getElementById("r-name").value;
+  const roll = document.getElementById("r-roll").value;
+  const email = document.getElementById("r-email").value;
+  const phone = document.getElementById("r-phone").value;
+  const eventId = Number(document.getElementById("r-event").value);
+  const found = events.find(e=>e.id===eventId);
+  regs.push({id:Date.now(),name,roll,email,phone,eventId});
+  saveStore();
+  const box = document.getElementById("reg-alert");
+  box.textContent = `Registration confirmed for ${name} (${roll}) in ${found?found.title:"Event"}!`;
+  box.style.display = "block";
+  document.getElementById("reg-form").reset();
+  fillSelect(eventId);
+}
+
+function renderAdmin(){
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("ad-tot").textContent = events.length;
+  document.getElementById("ad-up").textContent = events.filter(e=>e.date>=today).length;
+  document.getElementById("ad-reg").textContent = regs.length;
+  document.getElementById("ad-tbody").innerHTML = events.map(e=>`
+    <tr>
+      <td><strong>${e.title}</strong></td>
+      <td>${e.date}<br><small>${e.time}</small></td>
+      <td>${e.venue}</td>
+      <td>${countRegs(e.id)}</td>
+      <td>
+        <button class="btn btn-warn" onclick="openModal(${e.id})">Edit</button>
+        <button class="btn btn-del" onclick="delEvent(${e.id})">Delete</button>
+      </td>
+    </tr>`).join("");
+  document.getElementById("reg-tbody").innerHTML = regs.map(r=>{
+    const e = events.find(x=>x.id===r.eventId);
+    return `<tr><td>${r.name}</td><td>${r.roll}</td><td>${e?e.title:"Removed"}</td><td>${r.email}<br><small>${r.phone}</small></td></tr>`;
+  }).join("");
+}
+
+function openModal(id){
+  document.getElementById("ev-modal").classList.add("open");
+  if(id){
+    const e = events.find(x=>x.id===Number(id));
+    document.getElementById("m-title").textContent="Edit Event";
+    document.getElementById("m-id").value=e.id;
+    document.getElementById("m-name").value=e.title;
+    document.getElementById("m-date").value=e.date;
+    document.getElementById("m-time").value=e.time;
+    document.getElementById("m-venue").value=e.venue;
+    document.getElementById("m-org").value=e.org;
+    document.getElementById("m-desc").value=e.desc;
+  } else {
+    document.getElementById("m-title").textContent="Add Event";
+    document.getElementById("m-id").value="";
+    document.querySelector("#ev-modal form").reset();
+  }
+}
+
+function closeModal(){ document.getElementById("ev-modal").classList.remove("open"); }
+
+function saveEvent(ev){
+  ev.preventDefault();
+  const id = document.getElementById("m-id").value;
+  const obj = {
+    id: id ? Number(id) : Date.now(),
+    title: document.getElementById("m-name").value,
+    date: document.getElementById("m-date").value,
+    time: document.getElementById("m-time").value,
+    venue: document.getElementById("m-venue").value,
+    org: document.getElementById("m-org").value,
+    desc: document.getElementById("m-desc").value,
+    img: `https://placehold.co/600x320/1e3a8a/fff?text=${encodeURIComponent(document.getElementById("m-name").value)}`
+  };
+  if(id){
+    const idx = events.findIndex(x=>x.id===Number(id));
+    events[idx] = obj;
+  } else {
+    events.push(obj);
+  }
+  saveStore();
+  closeModal();
+  renderAdmin();
+}
+
+function delEvent(id){
+  if(confirm("Delete this event?")){
+    events = events.filter(x=>x.id!==Number(id));
+    saveStore();
+    renderAdmin();
+  }
+}
+
+function resetData(){
+  if(confirm("Reset sample data?")){
+    events = [...sampleEvents];
+    regs = [...sampleRegs];
+    saveStore();
+    renderAdmin();
+  }
+}
+
+renderHome();
+</script>
+</body>
+  </html>
+  
